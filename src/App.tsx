@@ -1,37 +1,69 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import AppLayout from './app/AppLayout'
 import NoteList from './components/organisms/NoteList'
 import NoteForm from './components/organisms/NoteForm'
 import Button from './components/atoms/Button'
-import { mockNotes } from './features/notes/mockNotes'
 import type { Note, NoteInput } from './features/notes/types'
+import { fetchNotes, createNoteApi, updateNoteApi, deleteNoteApi } from './features/notes/api'
 
 function App() {
-  const [notes, setNotes] = useState<Note[]>(mockNotes)
+  const [notes, setNotes] = useState<Note[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [editingNote, setEditingNote] = useState<Note | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
 
-  const handleCreate = (data: NoteInput) => {
-    const newNote: Note = {
-      id: Date.now().toString(),
-      ...data,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      pinned: false,
-      archived: false,
+  useEffect(() => {
+    loadNotes()
+  }, [])
+
+  const loadNotes = async () => {
+    setIsLoading(true)
+    setError('')
+    try {
+      const data = await fetchNotes()
+      setNotes(data)
+    } catch (err) {
+      setError('Không tải được danh sách note. Kiểm tra kết nối mạng.')
+      console.error(err)
+    } finally {
+      setIsLoading(false)
     }
-    setNotes((prev) => [newNote, ...prev])
-    setShowForm(false)
   }
 
-  const handleUpdate = (data: NoteInput) => {
+
+  const handleCreate = async (data: NoteInput) => {
+    try {
+      const newNote = await createNoteApi(data)
+      setNotes((prev) => [newNote, ...prev])
+      setShowForm(false)
+    } catch (err) {
+      setError('Tạo note thất bại')
+      console.error(err)
+    }
+  }
+
+  const handleUpdate = async (data: NoteInput) => {
     if (!editingNote) return
-    setNotes((prev) =>
-      prev.map((n) => (n.id === editingNote.id ? { ...n, ...data, updatedAt: new Date().toISOString() } : n))
-    )
-    setEditingNote(null)
-    setShowForm(false)
+    try {
+      const updated = await updateNoteApi(editingNote.id, data)
+      setNotes((prev) => prev.map((n) => (n.id === updated.id ? updated : n)))
+      setEditingNote(null)
+      setShowForm(false)
+    } catch (err) {
+      setError('Cập nhật note thất bại')
+      console.error(err)
+    }
+  }
+
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteNoteApi(id)
+      setNotes((prev) => prev.filter((n) => n.id !== id))
+    } catch (err) {
+      setError('Xoá note thất bại')
+      console.error(err)
+    }
   }
 
   const handleSelectNote = (id: string) => {
@@ -42,21 +74,17 @@ function App() {
     }
   }
 
-  const handlePin = (id: string) => {
-    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, pinned: !n.pinned } : n)))
-  }
-
-  const handleDelete = (id: string) => {
-    setNotes((prev) => prev.filter((n) => n.id !== id))
-  }
-
   const openCreateForm = () => {
     setEditingNote(null)
     setShowForm(true)
   }
 
+  if (isLoading) return <p>Đang tải...</p>
+
   return (
     <AppLayout>
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+
       {!showForm && <Button label="+ Tạo ghi chú" onClick={openCreateForm} />}
 
       {showForm && (
@@ -67,7 +95,7 @@ function App() {
         />
       )}
 
-      <NoteList notes={notes} onSelect={handleSelectNote} onPin={handlePin} onDelete={handleDelete} />
+      <NoteList notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />
     </AppLayout>
   )
 }
