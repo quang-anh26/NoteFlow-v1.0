@@ -5,6 +5,12 @@ import NoteForm from './components/organisms/NoteForm'
 import Button from './components/atoms/Button'
 import type { Note, NoteInput } from './features/notes/types'
 import { fetchNotes, createNoteApi, updateNoteApi, deleteNoteApi } from './features/notes/api'
+import { Routes, Route } from 'react-router-dom'
+import NotesLayout from './features/notes/NotesLayout'
+import NoteListPage from './features/notes/NoteListPage'
+import PinnedNotesPage from './features/notes/PinnedNotesPage'
+import ArchivedNotesPage from './features/notes/ArchivedNotesPage'
+import NoteDetailPage from './features/notes/NoteDetailPage'
 
 function App() {
   const [notes, setNotes] = useState<Note[]>([])
@@ -96,7 +102,16 @@ function App() {
       )}
 
       <NoteList notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />
+      <Routes>
+        <Route path="/notes" element={<NotesLayout />}>
+          <Route index element={<NoteListPage notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />} />
+          <Route path="pinned" element={<PinnedNotesPage notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />} />
+          <Route path="archived" element={<ArchivedNotesPage notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />} />
+          <Route path=":id" element={<NoteDetailPage notes={notes} />} />
+        </Route>
+      </Routes>
     </AppLayout>
+
   )
 }
 
