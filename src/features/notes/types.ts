@@ -8,3 +8,8 @@ export interface Note {
     pinned: boolean;
     archived: boolean;
 }
+export interface NoteInput {
+    title: string;
+    content: string;
+    tags: string[];
+}
