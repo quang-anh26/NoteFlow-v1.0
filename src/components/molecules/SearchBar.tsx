@@ -11,7 +11,7 @@ function SearchBar({ value, onChange, onSearch }: SearchBarProps) {
     return (
         <div className="search-bar">
             <TextInput value={value} onChange={onChange} placeholder="Tìm kiếm ghi chú..." />
-            <Button label="Tìm" onClick={onSearch} variant="secondary" />
+            <Button label="Tìm" onClick={() => onSearch()} variant="secondary" />
         </div>
     )
 }

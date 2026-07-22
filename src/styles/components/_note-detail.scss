@@ -1,0 +1,130 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.note-detail-page {
+  padding: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.note-detail {
+  background: $surface-light;
+  border: 1px solid $border-light;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  .note-detail__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid $border-light;
+
+    h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: $text-light;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .note-detail__actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-shrink: 0;
+
+      button {
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid $border-light;
+        border-radius: 6px;
+        background: $surface-light;
+        color: $text-light;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 500;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.05);
+          border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        &.btn--danger {
+          color: #ef4444;
+          border-color: rgba(239, 68, 68, 0.3);
+
+          &:hover {
+            background: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.5);
+          }
+        }
+      }
+    }
+  }
+
+  .note-detail__meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: $muted-light;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .note-detail__content {
+    margin: 1.5rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: $text-light;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .note-detail__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-light;
+
+    .tag {
+      display: inline-block;
+      padding: 0.375rem 0.75rem;
+      background: #f0f4ff;
+      color: #3b82f6;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+}

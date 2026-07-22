@@ -1,5 +1,25 @@
+@use 'variables' as *;
+
+// Bước 4: căn giữa cả 2 trục
 @mixin flex-center {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+// Bước 5: style thẻ card dùng chung
+@mixin card {
+    background-color: white;
+    border-radius: $radius-md;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: $spacing-md;
+}
+
+// Bước 6: cắt chữ theo số dòng, thêm "..." nếu tràn
+@mixin text-ellipsis($lines: 1) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

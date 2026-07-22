@@ -1,7 +1,9 @@
+import type { MouseEvent } from 'react'
+
 interface ButtonProps {
     label: string;
-    onClick: () => void;
-    variant?: 'primary' | 'secondary' | 'danger';
+    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+    variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
 }
 
 function Button({ label, onClick, variant = 'primary' }: ButtonProps) {

@@ -1,0 +1,66 @@
+@use '../variables' as *;
+
+.note-form {
+    background-color: $surface-light;
+    border: 1px solid $border-light;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    max-width: 100%;
+    width: 100%;
+    color: $text-light;
+
+    &__heading {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-lg;
+        color: $text-light;
+    }
+
+    &__field {
+        margin-bottom: $spacing-md;
+
+        label {
+            display: block;
+            font-size: $font-size-sm;
+            font-weight: 600;
+            margin-bottom: $spacing-xs;
+            color: inherit;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: $spacing-sm;
+        margin-top: $spacing-lg;
+        padding-top: $spacing-md;
+        border-top: 1px solid $border-light;
+    }
+
+    &__error {
+        color: #ef4444;
+        font-size: $font-size-sm;
+        margin-bottom: $spacing-sm;
+    }
+}
+
+.text-input,
+.text-area {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $border-light;
+    border-radius: $radius-md;
+    font-size: $font-size-base;
+    outline: none;
+    font-family: inherit;
+    background-color: $surface-light;
+    color: $text-light;
+
+    &:focus {
+        border-color: $primary;
+    }
+}
+
+.text-area {
+    resize: vertical;
+    min-height: 100px;
+}

@@ -1,0 +1,169 @@
+@use '../variables' as *;
+
+.theme-light {
+    min-height: 100vh;
+    background-color: $bg-light;
+    color: $text-light;
+
+    .sidebar,
+    .app-header {
+        background-color: $surface-light;
+        border-color: $border-light;
+    }
+
+    .note-card {
+        background-color: $surface-light;
+        color: $text-light;
+    }
+}
+
+.theme-dark {
+    min-height: 100vh;
+    background-color: $bg-dark;
+    color: $text-dark;
+
+    .sidebar,
+    .app-header {
+        background-color: $surface-dark;
+        border-color: $border-dark;
+    }
+
+    .note-card {
+        background-color: $surface-dark;
+        color: $text-dark;
+    }
+
+    .note-detail {
+        background-color: $surface-dark;
+        border-color: $border-dark;
+        color: $text-dark;
+
+        .note-detail__header {
+            border-bottom-color: $border-dark;
+
+            h2 {
+                color: $text-dark;
+            }
+
+            button {
+                border-color: $border-dark;
+                background: $surface-dark;
+                color: $text-dark;
+
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.08);
+                    border-color: rgba(255, 255, 255, 0.2);
+                }
+
+                &.btn--danger {
+                    color: #f87171;
+                    border-color: rgba(248, 113, 113, 0.3);
+
+                    &:hover {
+                        background: rgba(248, 113, 113, 0.08);
+                        border-color: rgba(248, 113, 113, 0.5);
+                    }
+                }
+            }
+        }
+
+        .note-detail__meta {
+            color: $muted-dark;
+        }
+
+        .note-detail__content {
+            color: $text-dark;
+        }
+
+        .note-detail__tags {
+            border-top-color: $border-dark;
+
+            .tag {
+                background: rgba(165, 180, 252, 0.15);
+                color: #a5b4fc;
+            }
+        }
+    }
+
+    .search-bar {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: $muted-dark;
+
+        input {
+            color: $text-dark;
+
+            &::placeholder {
+                color: $muted-dark;
+            }
+        }
+    }
+
+    .nav-link {
+        color: $muted-dark;
+
+        &--active {
+            background-color: $active-bg-dark;
+            color: #a5b4fc;
+        }
+    }
+
+    .icon-btn {
+        color: $muted-dark;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    }
+
+    .btn--secondary {
+        color: $text-dark;
+        border-color: $border-dark;
+    }
+
+    .note-form {
+        background-color: $surface-dark;
+        border-color: $border-dark;
+        color: $text-dark;
+
+        &__heading {
+            color: $text-dark;
+        }
+
+        &__field label {
+            color: $text-dark;
+        }
+
+        &__actions {
+            border-top-color: $border-dark;
+        }
+    }
+
+    .text-input,
+    .text-area {
+        background-color: transparent;
+        border-color: $border-dark;
+        color: $text-dark;
+
+        &::placeholder {
+            color: $muted-dark;
+        }
+
+        &:focus {
+            border-color: $primary;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    .empty-state {
+        color: $muted-dark;
+
+        h3 {
+            color: $text-dark;
+        }
+    }
+
+    .page-header__subtitle,
+    .sidebar__footer {
+        color: $muted-dark;
+    }
+}

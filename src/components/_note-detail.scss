@@ -1,0 +1,67 @@
+@use '../variables' as *;
+@use 'components/note-detail';
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    color: $primary;
+    font-size: $font-size-base;
+    margin-bottom: $spacing-md;
+}
+
+.note-detail {
+    background-color: $surface-light;
+    border: 1px solid $border-light;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    max-width: 900px;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+
+        h2 {
+            font-size: $font-size-xl;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-sm;
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+    }
+
+    &__meta {
+        display: flex;
+        gap: $spacing-lg;
+        color: $muted-light;
+        font-size: $font-size-sm;
+        margin-bottom: $spacing-md;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+    }
+
+    &__content {
+        margin-bottom: $spacing-md;
+        line-height: 1.6;
+    }
+
+    &__tags {
+        display: flex;
+        gap: $spacing-xs;
+    }
+}

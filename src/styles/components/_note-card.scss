@@ -1,0 +1,44 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.note-card {
+    @include card; // bước 11: dùng lại mixin card đã viết
+
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__content {
+        @include text-ellipsis(3);
+        color: $text-light;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__tags {
+        display: flex;
+        gap: $spacing-xs;
+        flex-wrap: wrap;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-sm;
+        margin-top: $spacing-md;
+    }
+
+    // Bước 12: hover effect
+    &:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+    }
+
+    // Bước 13: trạng thái pinned
+    &--pinned {
+        border-left: 4px solid $primary;
+    }
+}

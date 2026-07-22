@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { NoteInput, Note } from '../../features/notes/types'
 import TextInput from '../atoms/TextInput'
+import TextArea from '../atoms/TextArea'
 import Button from '../atoms/Button'
 
 interface NoteFormProps {
-    initialNote?: Note;                    // nếu có → đang Edit, nếu không → đang Create
+    initialNote?: Note;
     onSubmit: (data: NoteInput) => void;
     onCancel?: () => void;
 }
@@ -32,13 +33,28 @@ function NoteForm({ initialNote, onSubmit, onCancel }: NoteFormProps) {
 
     return (
         <div className="note-form">
-            <TextInput value={title} onChange={setTitle} placeholder="Tiêu đề" />
-            <TextInput value={content} onChange={setContent} placeholder="Nội dung" />
-            <TextInput value={tagsText} onChange={setTagsText} placeholder="Tags (cách nhau bằng dấu phẩy)" />
+            <h3 className="note-form__heading">{initialNote ? 'Edit Note' : 'Create New Note'}</h3>
+
+            <div className="note-form__field">
+                <label>Title</label>
+                <TextInput value={title} onChange={setTitle} placeholder="Enter note title..." />
+            </div>
+
+            <div className="note-form__field">
+                <label>Content</label>
+                <TextArea value={content} onChange={setContent} placeholder="Write your thoughts here..." rows={6} />
+            </div>
+
+            <div className="note-form__field">
+                <label>Tags</label>
+                <TextInput value={tagsText} onChange={setTagsText} placeholder="work, ideas, todo (comma separated)" />
+            </div>
+
             {error && <p className="note-form__error">{error}</p>}
+
             <div className="note-form__actions">
-                <Button label={initialNote ? 'Cập nhật' : 'Tạo mới'} onClick={handleSubmit} />
-                {onCancel && <Button label="Huỷ" variant="secondary" onClick={onCancel} />}
+                {onCancel && <Button label="Cancel" variant="ghost" onClick={() => onCancel()} />}
+                <Button label={initialNote ? 'Update Note' : 'Add Note'} onClick={() => handleSubmit()} />
             </div>
         </div>
     )

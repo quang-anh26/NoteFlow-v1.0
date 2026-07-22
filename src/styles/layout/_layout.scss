@@ -1,0 +1,23 @@
+@use '../variables' as *;
+
+.note-list {
+    display: grid;
+    gap: $spacing-md;
+    padding: $spacing-md;
+}
+
+.note-list--grid {
+    grid-template-columns: 1fr;
+
+    @media (min-width: $breakpoint-tablet) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $breakpoint-desktop) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.note-list--list {
+    grid-template-columns: 1fr; 
+}
