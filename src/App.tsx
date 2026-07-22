@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { useSelector, useDispatch } from 'react-redux'
+import type { RootState, AppDispatch } from './store/store'
 import AppLayout from './app/AppLayout'
-import NoteList from './components/organisms/NoteList'
 import NoteForm from './components/organisms/NoteForm'
 import Button from './components/atoms/Button'
 import type { Note, NoteInput } from './features/notes/types'
 import { fetchNotes, createNoteApi, updateNoteApi, deleteNoteApi } from './features/notes/api'
-import { Routes, Route } from 'react-router-dom'
+import { noteAdded, noteUpdated, noteDeleted, notesLoaded } from './features/notes/notesSlice'
 import NotesLayout from './features/notes/NotesLayout'
 import NoteListPage from './features/notes/NoteListPage'
 import PinnedNotesPage from './features/notes/PinnedNotesPage'
@@ -13,7 +15,9 @@ import ArchivedNotesPage from './features/notes/ArchivedNotesPage'
 import NoteDetailPage from './features/notes/NoteDetailPage'
 
 function App() {
-  const [notes, setNotes] = useState<Note[]>([])
+  const notes = useSelector((state: RootState) => state.notes.items)
+  const dispatch = useDispatch<AppDispatch>()
+
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState('')
   const [showForm, setShowForm] = useState(false)
@@ -28,7 +32,7 @@ function App() {
     setError('')
     try {
       const data = await fetchNotes()
-      setNotes(data)
+      dispatch(notesLoaded(data))   
     } catch (err) {
       setError('Không tải được danh sách note. Kiểm tra kết nối mạng.')
       console.error(err)
@@ -37,11 +41,10 @@ function App() {
     }
   }
 
-
   const handleCreate = async (data: NoteInput) => {
     try {
       const newNote = await createNoteApi(data)
-      setNotes((prev) => [newNote, ...prev])
+      dispatch(noteAdded(newNote))        
       setShowForm(false)
     } catch (err) {
       setError('Tạo note thất bại')
@@ -53,7 +56,7 @@ function App() {
     if (!editingNote) return
     try {
       const updated = await updateNoteApi(editingNote.id, data)
-      setNotes((prev) => prev.map((n) => (n.id === updated.id ? updated : n)))
+      dispatch(noteUpdated(updated))      
       setEditingNote(null)
       setShowForm(false)
     } catch (err) {
@@ -65,7 +68,7 @@ function App() {
   const handleDelete = async (id: string) => {
     try {
       await deleteNoteApi(id)
-      setNotes((prev) => prev.filter((n) => n.id !== id))
+      dispatch(noteDeleted(id))       
     } catch (err) {
       setError('Xoá note thất bại')
       console.error(err)
@@ -73,7 +76,7 @@ function App() {
   }
 
   const handleSelectNote = (id: string) => {
-    const note = notes.find((n) => n.id === id)
+    const note = notes.find((n) => n.id === id)  
     if (note) {
       setEditingNote(note)
       setShowForm(true)
@@ -101,8 +104,8 @@ function App() {
         />
       )}
 
-      <NoteList notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />
       <Routes>
+        <Route path="/" element={<Navigate to="/notes" replace />} />
         <Route path="/notes" element={<NotesLayout />}>
           <Route index element={<NoteListPage notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />} />
           <Route path="pinned" element={<PinnedNotesPage notes={notes} onSelect={handleSelectNote} onDelete={handleDelete} />} />
@@ -111,7 +114,6 @@ function App() {
         </Route>
       </Routes>
     </AppLayout>
-
   )
 }
 
